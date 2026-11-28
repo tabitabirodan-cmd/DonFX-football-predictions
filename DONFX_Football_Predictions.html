@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>DONFX Football Predictions</title>
+<style>
+:root{--bg:#07111f;--panel:#101e30;--panel2:#14263c;--text:#f4f7fb;--muted:#a9b8ca;--green:#39d98a;--line:#263950;--gold:#ffc857}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#07111fee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.wrap{width:min(1050px,92%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:15px 0;gap:12px}
+.logo{font-weight:900;font-size:1.45rem;letter-spacing:1px}.logo span{color:var(--green)}
+nav{display:flex;gap:8px;overflow:auto;padding:0 0 12px}button,.navbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:10px 13px;font-weight:650;cursor:pointer}
+button:hover,.navbtn.active{border-color:var(--green);color:var(--green)}.admin{background:var(--green);color:#052015;border:0}
+.hero{padding:38px 0 26px}.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:.78rem}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;margin:10px 0 14px}.lead{color:var(--muted);max-width:650px}
+.notice{background:#182b40;border:1px solid #31506a;padding:12px 14px;border-radius:12px;color:#d9e7f5;font-size:.9rem;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0 30px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}
+.tag{display:inline-block;border-radius:99px;background:#123c32;color:var(--green);font-size:.75rem;font-weight:800;padding:4px 9px}
+h2{font-size:1.5rem;margin:25px 0 10px}h3{margin:10px 0 5px}.muted{color:var(--muted)}.meta{font-size:.82rem;color:var(--muted)}
+section.page{display:none;padding-bottom:40px}section.page.active{display:block}
+label{display:block;margin:10px 0 5px;color:var(--muted);font-size:.9rem}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#081626;color:var(--text);font:inherit}
+textarea{min-height:95px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.danger{border-color:#84444b;color:#ff9ba3}
+.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.85rem}
+.small{font-size:.85rem}.hidden{display:none!important}
+@media(max-width:560px){.formrow{grid-template-columns:1fr}.top{align-items:flex-start}.logo{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div class="logo">DON<span>FX</span> <small style="font-size:.62rem;letter-spacing:.5px;color:#f4f7fb">FOOTBALL PREDICTIONS</small></div><button class="admin" onclick="showPage('admin')">Admin / Manage</button></div>
+ <nav>
+  <button class="navbtn active" data-page="home" onclick="showPage('home')">Home</button>
+  <button class="navbtn" data-page="predictions" onclick="showPage('predictions')">Free Analysis</button>
+  <button class="navbtn" data-page="vip" onclick="showPage('vip')">VIP Insights</button>
+  <button class="navbtn" data-page="news" onclick="showPage('news')">Football News</button>
+  <button class="navbtn" data-page="results" onclick="showPage('results')">Results</button>
+ </nav>
+</div></header>
+<main class="wrap">
+<section id="home" class="page active">
+ <div class="hero"><div class="eyebrow">DONFX FOOTBALL PREDICTIONS</div><h1>Smart Analysis.<br><span style="color:var(--green)">Better Football Insight.</span></h1>
+ <p class="lead">Welcome to DONFX Football Predictions — your home for football news, fixture discussions and independent match analysis.</p>
+ <div class="notice">Football analysis is for information and discussion only. Match outcomes are uncertain; nothing here guarantees a result or profit.</div></div>
+ <h2>Latest from DONFX</h2><div id="homePosts" class="grid"></div>
+</section>
+<section id="predictions" class="page"><h2>Free Match Analysis</h2><p class="muted">Editorial opinions and match observations — not betting instructions.</p><div id="predictionPosts" class="grid"></div></section>
+<section id="vip" class="page"><h2>VIP Insights</h2><p class="muted">Featured, in-depth football breakdowns. This demo makes all content visible and does not take payments.</p><div id="vipPosts" class="grid"></div></section>
+<section id="news" class="page"><h2>Football News</h2><div id="newsPosts" class="grid"></div></section>
+<section id="results" class="page"><h2>Prediction Review</h2><p class="muted">Use this area to review how past football opinions turned out. Keep records honest and update them after matches finish.</p><div id="resultPosts" class="grid"></div></section>
+<section id="admin" class="page">
+ <h2>DONFX Admin</h2><p class="muted">Create and manage the posts shown on this website.</p>
+ <div class="notice"><b>Important:</b> This first version saves changes only in this browser on this device. It is a working prototype, not yet a shared online publishing system. Do not enter private passwords or payment details here.</div>
+ <div class="card">
+  <input type="hidden" id="editId">
+  <label>Post title</label><input id="title" placeholder="e.g. Barcelona match preview">
+  <div class="formrow"><div><label>Category</label><select id="category"><option>Free Analysis</option><option>VIP Insights</option><option>Football News</option><option>Results</option></select></div><div><label>Match / topic (optional)</label><input id="match" placeholder="e.g. Barcelona vs Sevilla"></div></div>
+  <label>Your analysis / post</label><textarea id="body" placeholder="Write your original football analysis or news update..."></textarea>
+  <label>Review status (for analysis posts)</label><select id="status"><option>Pending</option><option>Correct</option><option>Incorrect</option><option>Not applicable</option></select>
+  <div class="actions"><button class="admin" onclick="savePost()">Save post</button><button onclick="clearForm()">Clear</button></div>
+ </div>
+ <h2>Your posts</h2><div id="adminPosts"></div>
+</section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> DONFX Football. Independent football commentary. No guaranteed outcomes.</div></footer>
+<script>
+const KEY='donfx_posts_v1';
+let posts=JSON.parse(localStorage.getItem(KEY)||'null')||[
+{id:1,title:'Welcome to DONFX',category:'Football News',match:'Our football community',body:'Smart Analysis. Football Knowledge. Every Match Matters. We share football updates, fixture discussions and thoughtful match analysis. No prediction is guaranteed.',status:'Not applicable',date:new Date().toLocaleDateString()},
+{id:2,title:'How to read a match preview',category:'VIP Insights',match:'Football analysis basics',body:'Look at recent team performances, player availability, home and away form, and the quality of chances created. These factors can inform an opinion, but they cannot predict a match with certainty.',status:'Not applicable',date:new Date().toLocaleDateString()}
+];
+function persist(){localStorage.setItem(KEY,JSON.stringify(posts))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(p){return `<article class="card"><span class="tag">${esc(p.category)}</span><h3>${esc(p.title)}</h3>${p.match?`<div class="meta">${esc(p.match)}</div>`:''}<p>${esc(p.body).replace(/\n/g,'<br>')}</p><div class="meta">${esc(p.date||'')} ${p.status&&p.status!=='Not applicable'?'• Review: '+esc(p.status):''}</div></article>`}
+function render(){const by=c=>posts.filter(p=>p.category===c).sort((a,b)=>b.id-a.id);const put=(id,arr)=>document.getElementById(id).innerHTML=arr.length?arr.map(card).join(''):'<div class="empty">No posts yet. Check again soon.</div>';put('homePosts',[...posts].sort((a,b)=>b.id-a.id).slice(0,4));put('predictionPosts',by('Free Analysis'));put('vipPosts',by('VIP Insights'));put('newsPosts',by('Football News'));put('resultPosts',by('Results'));document.getElementById('adminPosts').innerHTML=posts.length?posts.slice().sort((a,b)=>b.id-a.id).map(p=>`<div class="card" style="margin:10px 0"><b>${esc(p.title)}</b><div class="meta">${esc(p.category)} • ${esc(p.date||'')}</div><div class="actions"><button onclick="editPost(${p.id})">Edit</button><button class="danger" onclick="deletePost(${p.id})">Delete</button></div></div>`).join(''):'<div class="empty">No posts yet.</div>'}
+function showPage(id){document.querySelectorAll('section.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo(0,0)}
+function clearForm(){['editId','title','match','body'].forEach(id=>document.getElementById(id).value='');document.getElementById('category').value='Free Analysis';document.getElementById('status').value='Pending'}
+function savePost(){const title=document.getElementById('title').value.trim(),body=document.getElementById('body').value.trim();if(!title||!body){alert('Please enter a title and your post.');return}const id=Number(document.getElementById('editId').value);const p={id:id||Date.now(),title,category:document.getElementById('category').value,match:document.getElementById('match').value.trim(),body,status:document.getElementById('status').value,date:new Date().toLocaleDateString()};posts=posts.filter(x=>x.id!==p.id);posts.push(p);persist();clearForm();render();alert('Post saved on this device.')}
+function editPost(id){const p=posts.find(x=>x.id===id);if(!p)return;document.getElementById('editId').value=p.id;document.getElementById('title').value=p.title;document.getElementById('category').value=p.category;document.getElementById('match').value=p.match||'';document.getElementById('body').value=p.body;document.getElementById('status').value=p.status||'Pending';window.scrollTo(0,0)}
+function deletePost(id){if(confirm('Delete this post?')){posts=posts.filter(p=>p.id!==id);persist();render()}}
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script>
+</body></html>
